@@ -17,52 +17,74 @@
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> ·
-  <a href="#requirements">Requirements</a> ·
-  <a href="#install">Install</a> ·
-  <a href="#configure-latex">Configure LaTeX</a> ·
-  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#-about-texivo">About</a> ·
+  <a href="#-core-features">Features</a> ·
+  <a href="#-quick-start">Quick Start</a> ·
+  <a href="#-setup-and-environment">Setup</a> ·
+  <a href="#-configuration-reference">Configuration</a> ·
+  <a href="#-troubleshooting">Troubleshooting</a>
 </p>
 
 ---
 
-## What is TeXivo?
+## 💡 About TeXivo
 
-TeXivo is a lightweight local LaTeX editor for writing conference papers. It
-runs as a small Node.js server on your machine, stores projects on disk, calls
-your local TeX installation, and shows the compiled PDF in the browser.
+**TeXivo** is a lightweight local LaTeX editor designed for academic paper
+writing. It runs as a tiny Node.js server, manages project files directly on
+your disk, calls your local TeX distribution, and provides a near-instant PDF
+preview in the browser.
 
-It is meant for a single-user local workflow: drafts, figures, BibTeX files,
-compile diagnostics, PDF preview, and quick edit-compile-preview loops without a
-cloud account or a database.
+It is built for a clean single-machine workflow: no cloud account, no database,
+no hidden remote state. That makes it a good fit for conference drafts, private
+research notes, template-heavy submissions, and authors who care about speed,
+privacy, and direct control over their files.
 
-## Features
+## ✨ Core Features
 
-- Local project manager with file and folder upload.
-- CodeMirror LaTeX editor with save, auto-save, diagnostics, outline, search,
-  replace, and simple completion.
-- Compile with `pdflatex`, `xelatex`, `lualatex`, or `latexmk`.
-- Optional BibTeX pass from the UI.
-- Main-file project configuration.
-- Compile log parsing for LaTeX errors, warnings, undefined citations,
-  undefined references, overfull boxes, and underfull boxes.
-- PDF preview with high-DPI rendering, selectable/copyable text, trackpad or
-  mouse zoom inside the PDF pane, and fit-width controls.
-- SyncTeX support for editor-to-PDF and PDF-to-editor navigation when the local
-  TeX toolchain provides `synctex`.
-- Project history snapshots for files you edit through TeXivo.
-- Built-in templates and a small translation panel.
+| Category | What it does |
+| --- | --- |
+| 🚀 Compile Engines | Supports `pdflatex`, `xelatex`, `lualatex`, and `latexmk`, with an optional BibTeX step from the UI. |
+| 📝 Editor | CodeMirror-based LaTeX editing with auto-save, diagnostics, outline navigation, full-text search/replace, and basic completion. |
+| 🔍 PDF Preview | High-DPI PDF rendering with selectable text, copy support, smooth trackpad/mouse zoom, fit-width controls, and SyncTeX navigation. |
+| 📊 Log Parsing | Parses LaTeX logs into clear diagnostics for errors, warnings, undefined citations, undefined references, overfull boxes, and underfull boxes. |
+| 📂 Project Management | Supports local projects, file/folder upload, main-file configuration, downloads, and edit-history snapshots. |
+| 🔋 Minimal Runtime | Zero npm runtime dependencies. The server uses only Node.js built-ins. |
 
-## Requirements
+## 🏃 Quick Start
 
-You need:
+Start your local paper-writing workspace in a few commands:
 
-- Node.js 18 or newer.
-- A local TeX distribution.
-- A browser that can access the CDN-hosted frontend libraries used by the app
-  (CodeMirror and PDF.js).
+```bash
+# 1. Clone the repository
+git clone https://github.com/pique2233/TeXivo.git
+cd TeXivo
 
-Recommended TeX commands:
+# 2. Start the local server
+npm start
+```
+
+Then open:
+
+```text
+http://localhost:3939
+```
+
+On macOS, you can also double-click `start.command`.
+
+## 🛠 Setup and Environment
+
+TeXivo does not bundle a TeX distribution. It calls the TeX commands already
+available on your machine.
+
+### Requirements
+
+| Requirement | Notes |
+| --- | --- |
+| Node.js | Version 18 or newer. |
+| TeX distribution | MacTeX, BasicTeX, TeX Live, or another compatible local TeX installation. |
+| Browser | Needs access to the CDN-hosted CodeMirror and PDF.js assets. For fully offline use, vendor those assets locally. |
+
+Recommended command-line tools:
 
 ```bash
 pdflatex
@@ -75,30 +97,7 @@ synctex
 zip
 ```
 
-TeXivo has no npm runtime dependencies. The server uses only Node.js built-ins.
-
-## Install
-
-```bash
-git clone https://github.com/pique2233/TeXivo.git
-cd TeXivo
-npm start
-```
-
-Open:
-
-```text
-http://localhost:3939
-```
-
-On macOS you can also double-click `start.command`.
-
-## Configure LaTeX
-
-TeXivo does not bundle TeX. It uses the TeX commands already installed on your
-computer.
-
-### macOS
+### 🍎 macOS
 
 Install MacTeX or BasicTeX. BasicTeX is smaller:
 
@@ -106,96 +105,65 @@ Install MacTeX or BasicTeX. BasicTeX is smaller:
 brew install --cask basictex
 ```
 
-Make sure TeX is on your shell path:
-
-```bash
-which pdflatex
-pdflatex --version
-```
-
-If `pdflatex` is not found, add the TeX binary directory:
+Make sure TeX commands are visible from your shell:
 
 ```bash
 echo 'export PATH="/Library/TeX/texbin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
-For BasicTeX, install common paper-writing tools and packages as needed:
+Install common paper-writing tools and packages:
 
 ```bash
 sudo tlmgr update --self
 sudo tlmgr install latexmk bibtex biber natbib psnfss collection-fontsrecommended
 ```
 
-If a compile log says a `.sty`, `.cls`, `.bst`, or font metric file is missing,
-install the corresponding TeX Live package with `tlmgr`.
-
-### Linux
-
-Debian or Ubuntu:
+### 🐧 Linux (Debian/Ubuntu)
 
 ```bash
 sudo apt update
 sudo apt install texlive-latex-base texlive-latex-extra texlive-xetex latexmk biber zip
 ```
 
-For larger conference templates, a fuller install is often simpler:
+For complex conference templates, a full TeX Live install may be easier:
 
 ```bash
 sudo apt install texlive-full
 ```
 
-## Configure TeXivo
+## ⚙️ Configuration Reference
 
-### Port
+### Environment Variables
 
-Default port:
+You can change TeXivo's runtime behavior with environment variables.
 
-```text
-3939
-```
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `PORT` | HTTP server port. | `3939` |
+| `TEXIVO_PROJECTS_DIR` | Root directory for local TeXivo projects. | `./projects` |
 
-Use another port:
+Example:
 
 ```bash
-PORT=4000 npm start
+PORT=4000 TEXIVO_PROJECTS_DIR="$HOME/MyPapers" npm start
 ```
 
-Then open:
+### Project Storage
 
-```text
-http://localhost:4000
-```
-
-### Project storage
-
-By default, TeXivo stores local projects in:
+By default, projects are stored in:
 
 ```text
 ./projects
 ```
 
-That directory is intentionally ignored by git. It contains your local papers,
-figures, generated PDFs, logs, SyncTeX files, and project settings.
+This directory is ignored by git. It may contain drafts, figures, generated
+PDFs, logs, SyncTeX files, and project settings.
 
-Store projects somewhere else:
+### Project-Level Settings
 
-```bash
-TEXIVO_PROJECTS_DIR="$HOME/Documents/TeXivoProjects" npm start
-```
-
-You can combine both options:
-
-```bash
-PORT=4000 TEXIVO_PROJECTS_DIR="$HOME/Documents/TeXivoProjects" npm start
-```
-
-### Per-project settings
-
-Each project can store settings in `.latex-editor.json` inside that project
-directory. TeXivo writes this file for you from the UI.
-
-Common fields:
+Each project can include a `.latex-editor.json` file. TeXivo writes this from
+the UI, but the format is simple:
 
 ```json
 {
@@ -205,23 +173,30 @@ Common fields:
 }
 ```
 
-## Basic Use
+| Field | Purpose |
+| --- | --- |
+| `mainFile` | Main compile entry, such as `main.tex` or `paper.tex`. |
+| `engine` | Compile engine: `pdflatex`, `xelatex`, `lualatex`, or `latexmk`. |
+| `autoCompile` | Whether TeXivo should compile automatically after edits. |
 
-1. Start TeXivo.
-2. Create or open a project from the left sidebar.
-3. Upload a conference template or create files manually.
-4. Choose the main `.tex` file if your project does not use `main.tex`.
-5. Select the engine.
-6. Click `Compile`, or press `Ctrl+Enter` / `Cmd+Enter`.
-7. Use the PDF pane to inspect output, select text, copy text, zoom, and jump
-   back to the source with double-click when SyncTeX can resolve the location.
+## 📖 Usage Guide
+
+1. Create or open a project from the left sidebar.
+2. Upload your conference template, figures, `.bib` files, and style files.
+3. Set the main file if your entry point is not `main.tex`.
+4. Select a compile engine.
+5. Click `Compile`, or press `Ctrl+Enter` / `Cmd+Enter`.
+6. Use the PDF pane to preview, select text, copy text, and zoom with a trackpad
+   or mouse.
+7. Double-click inside the PDF preview to jump back to the matching source line
+   when SyncTeX can resolve the location.
 
 For BibTeX workflows, enable the `BibTeX` checkbox before compiling, or use
 `latexmk` if your local setup handles the full compile chain correctly.
 
-## Troubleshooting
+## 🔍 Troubleshooting
 
-### The app opens but compile fails
+### Compile fails
 
 Open the `Log` tab. TeXivo shows the raw log plus parsed diagnostics. LaTeX
 errors usually include the file and line number.
@@ -238,7 +213,7 @@ which latexmk
 Install or fix your TeX distribution, then restart TeXivo so it can detect the
 commands again.
 
-### Citations or references stay undefined
+### Citations or references are undefined
 
 For citations, make sure the `.bib` file is present and referenced by your
 document. Then run with the `BibTeX` checkbox enabled, or use `latexmk`.
@@ -268,7 +243,7 @@ The current UI loads CodeMirror and PDF.js from public CDNs. For fully offline
 use, download those assets and update `public/index.html` to point to local
 copies.
 
-## Development
+## 🛠 Developer Guide
 
 Run syntax checks:
 
@@ -279,44 +254,38 @@ for f in public/js/*.js; do node --check "$f" || exit 1; done
 
 There is no build step.
 
-Useful paths:
+Project structure:
 
-```text
-server.js           Local HTTP server and compile backend
-public/index.html   Browser UI shell
-public/styles.css   App styling
-public/js/          Frontend modules
-assets/icon.svg     Repository icon
-projects/           Local user projects, ignored by git
-```
+| Path | Purpose |
+| --- | --- |
+| `server.js` | Local HTTP server, file I/O, compile process management, diagnostics, SyncTeX, templates, and translation API. |
+| `public/index.html` | Frontend shell. |
+| `public/styles.css` | Application styling. |
+| `public/js/` | Frontend modules. |
+| `assets/icon.svg` | Repository icon. |
+| `projects/` | Default local project storage, ignored by git. |
 
-## API Notes
+Frontend API routes:
 
-The frontend primarily uses the REST routes under:
+| Endpoint | Purpose |
+| --- | --- |
+| `/api/projects` | Project list and project creation. |
+| `/api/projects/:name/files` | List, read, write, delete, and upload project files. |
+| `/api/projects/:name/compile` | Trigger a compile task. |
+| `/api/projects/:name/pdf` | Serve the compiled PDF. |
+| `/api/projects/:name/synctex/edit` | Convert PDF coordinates to source location. |
+| `/api/projects/:name/synctex/view` | Convert source location to PDF coordinates. |
+| `/api/templates` | Built-in project templates. |
+| `/api/health` | Local TeX environment detection. |
+| `/api/translate` | Translation helper endpoint. |
 
-```text
-/api/projects
-/api/projects/:name
-/api/projects/:name/files
-/api/projects/:name/compile
-/api/projects/:name/pdf
-/api/projects/:name/synctex/edit
-/api/projects/:name/synctex/view
-/api/templates
-/api/health
-/api/translate
-```
+## 🔒 Security Notes
 
-The server also keeps several legacy endpoints for compatibility with older UI
-code.
+TeXivo is designed as a local single-user tool. It executes local shell commands
+to call your TeX toolchain against files in your project directory. Do not expose
+the server directly to the public internet.
 
-## Security
-
-TeXivo is designed for local use. It executes your local TeX toolchain on files
-inside your project directory. Do not expose the server directly to the public
-internet.
-
-## License
+## 📄 License
 
 No license file is currently included. Add a license before distributing or
 reusing this project outside your own repositories.
