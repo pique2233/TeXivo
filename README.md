@@ -1,12 +1,40 @@
-# TeXivo
+<p align="center">
+  <img src="assets/icon.svg" width="96" alt="TeXivo icon" />
+</p>
 
-TeXivo is a lightweight local LaTeX editor for writing papers. It runs as a
-small Node.js server on your machine, stores projects on disk, calls your local
-TeX installation, and shows the compiled PDF in the browser.
+<h1 align="center">TeXivo</h1>
 
-It is meant for a single-user local workflow: conference papers, drafts, figures,
-BibTeX files, and quick compile-preview loops without a cloud account or a
-database.
+<p align="center">
+  <b>A tiny local Overleaf-style LaTeX workspace for writing papers.</b><br/>
+  Write LaTeX. Compile locally. Preview clearly. Keep every project on your machine.
+</p>
+
+<p align="center">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white">
+  <img alt="LaTeX" src="https://img.shields.io/badge/LaTeX-local-008080?logo=latex&logoColor=white">
+  <img alt="Dependencies" src="https://img.shields.io/badge/npm_dependencies-zero-blue">
+  <img alt="Workflow" src="https://img.shields.io/badge/workflow-paper_writing-2563eb">
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#requirements">Requirements</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#configure-latex">Configure LaTeX</a> ·
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
+
+---
+
+## What is TeXivo?
+
+TeXivo is a lightweight local LaTeX editor for writing conference papers. It
+runs as a small Node.js server on your machine, stores projects on disk, calls
+your local TeX installation, and shows the compiled PDF in the browser.
+
+It is meant for a single-user local workflow: drafts, figures, BibTeX files,
+compile diagnostics, PDF preview, and quick edit-compile-preview loops without a
+cloud account or a database.
 
 ## Features
 
