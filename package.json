@@ -1,0 +1,13 @@
+{
+  "name": "texivo",
+  "version": "1.0.0",
+  "description": "A lightweight local LaTeX editor for writing papers.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

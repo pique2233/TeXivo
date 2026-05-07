@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeXivo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/fold/foldgutter.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/dialog/dialog.min.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<!-- Header -->
+<div class="header">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+    TeXivo
+  </div>
+  <div class="header-sep"></div>
+  <select class="hselect" id="engine">
+    <option value="latexmk">latexmk</option>
+    <option value="pdflatex">pdfLaTeX</option>
+    <option value="xelatex">XeLaTeX</option>
+    <option value="lualatex">LuaLaTeX</option>
+  </select>
+  <label class="hcheck"><input type="checkbox" id="bibtex"> BibTeX</label>
+  <label class="hcheck"><input type="checkbox" id="auto-compile"> Auto</label>
+  <div class="header-sep"></div>
+  <button class="hbtn primary" id="btn-compile">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    Compile
+  </button>
+  <button class="hbtn" id="btn-save">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+    Save
+  </button>
+  <div class="header-right">
+    <button class="hbtn" id="btn-dl-pdf">↓ PDF</button>
+    <button class="hbtn" id="btn-dl-tex">↓ .tex</button>
+    <button class="hbtn" id="btn-dl-zip">↓ ZIP</button>
+    <div class="status" id="status"><span class="status-dot"></span><span id="status-text">Ready</span></div>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+  <!-- Icon bar -->
+  <div class="icon-bar">
+    <button class="ibar-btn" id="ib-projects" title="Projects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+    </button>
+    <button class="ibar-btn" id="ib-files" title="Files">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+    </button>
+    <button class="ibar-btn" id="ib-outline" title="Outline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+    </button>
+    <button class="ibar-btn" id="ib-search" title="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+    </button>
+    <button class="ibar-btn" id="ib-assets" title="Figures and tables">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg>
+    </button>
+    <button class="ibar-btn" id="ib-history" title="History">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v6h6"/><path d="M12 7v5l3 2"/></svg>
+    </button>
+    <button class="ibar-btn" id="ib-templates" title="Templates">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+    </button>
+    <div class="ibar-divider"></div>
+    <button class="ibar-btn" id="ib-translate" title="Translate">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+    </button>
+    <div class="ibar-bottom">
+      <button class="ibar-btn" id="ib-dark" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <button class="ibar-btn" id="ib-health" title="Environment check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Side panel -->
+  <div class="side-panel" id="side-panel">
+    <div class="sp-head">
+      <span id="sp-title">Projects</span>
+      <div class="sp-actions" id="sp-actions"></div>
+    </div>
+    <div class="sp-body" id="sp-body"></div>
+  </div>
+
+  <!-- Workspace -->
+  <div class="workspace">
+    <!-- Editor -->
+    <div class="editor-wrap">
+      <div class="editor-toolbar">
+        <button class="tbtn" onclick="ins('\\\\textbf{}')" title="Bold"><b>B</b></button>
+        <button class="tbtn" onclick="ins('\\\\textit{}')" title="Italic"><i>I</i></button>
+        <button class="tbtn" onclick="ins('\\\\underline{}')" title="Underline"><u>U</u></button>
+        <div class="tb-sep"></div>
+        <button class="tbtn" onclick="ins('\\\\section{}')">§1</button>
+        <button class="tbtn" onclick="ins('\\\\subsection{}')">§2</button>
+        <button class="tbtn" onclick="ins('\\\\subsubsection{}')">§3</button>
+        <div class="tb-sep"></div>
+        <button class="tbtn" onclick="ins('\\\\begin{equation}\\n  \\n\\\\end{equation}')">∑</button>
+        <button class="tbtn" onclick="ins('\\\\begin{itemize}\\n  \\\\item \\n\\\\end{itemize}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+        </button>
+        <button class="tbtn" onclick="ins('\\\\begin{figure}[h]\\n  \\\\centering\\n  \\\\includegraphics[width=\\\\textwidth]{}\\n  \\\\caption{}\\n\\\\end{figure}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </button>
+        <button class="tbtn" onclick="ins('\\\\begin{table}[h]\\n  \\\\centering\\n  \\\\begin{tabular}{|c|c|}\\n    \\\\hline\\n    A & B \\\\\\\\\\n    \\\\hline\\n  \\\\end{tabular}\\n  \\\\caption{}\\n\\\\end{table}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </button>
+        <div class="tb-sep"></div>
+        <button class="tbtn" onclick="ins('\\\\cite{}')">Cite</button>
+        <button class="tbtn" onclick="ins('\\\\ref{}')">Ref</button>
+        <button class="tbtn" onclick="ins('\\\\label{}')">Label</button>
+        <button class="tbtn" id="btn-sync-pdf" title="Jump PDF to cursor">PDF↔</button>
+        <span class="tb-info" id="cursor-pos">Ln 1, Col 1</span>
+      </div>
+      <div class="editor-body"><textarea id="editor"></textarea></div>
+    </div>
+
+    <div class="divider" id="divider"></div>
+
+    <!-- Preview -->
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <button class="ptab active" data-pane="pdf">PDF</button>
+        <button class="ptab" data-pane="log">Log</button>
+        <button class="ptab" data-pane="translate">Translate</button>
+        <div class="pdf-controls" aria-label="PDF zoom controls">
+          <button class="pdf-zoom-btn" id="pdf-zoom-out" title="Zoom out">-</button>
+          <button class="pdf-zoom-label" id="pdf-zoom-label" title="Current zoom">125%</button>
+          <button class="pdf-zoom-btn" id="pdf-zoom-in" title="Zoom in">+</button>
+          <button class="pdf-zoom-btn fit" id="pdf-fit-width" title="Fit width">Fit</button>
+        </div>
+      </div>
+      <div class="preview-area">
+        <div class="ppane active" id="pane-pdf">
+          <div class="empty-state" id="pdf-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <p>Press <kbd>Ctrl+Enter</kbd> to compile</p>
+          </div>
+          <div id="pdf-viewer" class="pdf-viewer" style="display:none"></div>
+        </div>
+        <div class="ppane" id="pane-log">
+          <div class="log-body" id="log-body">Compile log will appear here...</div>
+        </div>
+        <div class="ppane" id="pane-translate">
+          <div class="tr-wrap">
+            <div class="tr-top">
+              <select class="tr-sel" id="tr-from">
+                <option value="en">English</option><option value="zh-CN">Chinese</option>
+                <option value="ja">Japanese</option><option value="ko">Korean</option>
+                <option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option>
+              </select>
+              <button class="tr-swap" id="tr-swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg></button>
+              <select class="tr-sel" id="tr-to">
+                <option value="zh-CN">Chinese</option><option value="en">English</option>
+                <option value="ja">Japanese</option><option value="ko">Korean</option>
+                <option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option>
+              </select>
+            </div>
+            <div class="tr-body">
+              <div class="tr-col"><div class="tr-label">Source</div><textarea class="tr-ta" id="tr-src" placeholder="Enter text..."></textarea></div>
+              <div class="tr-col"><div class="tr-label">Translation</div><textarea class="tr-ta" id="tr-dst" placeholder="Result" readonly></textarea></div>
+            </div>
+            <div class="tr-foot">
+              <button class="btn primary" id="btn-tr">Translate</button>
+              <button class="btn" id="btn-tr-sel">From Selection</button>
+              <button class="btn" id="btn-tr-ins">Insert</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div class="completion-box" id="completion-box"></div>
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Hidden file inputs -->
+<input type="file" id="fi-files" multiple style="display:none">
+<input type="file" id="fi-folder" multiple webkitdirectory style="display:none">
+
+
+<!-- CodeMirror JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/stex/stex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/fold/foldcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/fold/foldgutter.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/dialog/dialog.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/search/searchcursor.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/search/search.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/projects.js"></script>
+<script src="/js/files.js"></script>
+<script src="/js/paper-tools.js"></script>
+<script src="/js/templates.js"></script>
+<script src="/js/compile.js"></script>
+<script src="/js/translate-complete.js"></script>
+<script src="/js/ui.js"></script>
+</body>
+</html>
